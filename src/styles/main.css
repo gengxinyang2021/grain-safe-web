@@ -1,0 +1,242 @@
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #3b82f6;
+  --el-color-primary-light-5: #60a5fa;
+  --el-color-primary-light-7: #93c5fd;
+  --el-color-primary-light-8: #bfdbfe;
+  --el-color-primary-light-9: #eff6ff;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-color-danger: #ef4444;
+  --el-color-warning: #f97316;
+  --el-color-success: #22c55e;
+  --el-color-info: #6b7280;
+
+  --el-font-size-base: 14px;
+  --el-font-size-small: 13px;
+  --el-component-size: 40px;
+  --el-component-size-large: 44px;
+  --el-component-size-small: 34px;
+
+  --app-bg: #f5f7fa;
+  --app-surface: #ffffff;
+  --app-panel: #ffffff;
+  --app-border: #e2e8f0;
+  --app-text-primary: #0f172a;
+  --app-text-secondary: #475569;
+}
+
+html.dark {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #3b82f6;
+  --el-color-primary-light-5: #60a5fa;
+  --el-color-primary-light-7: #1e3a8a;
+  --el-color-primary-light-8: #172554;
+  --el-color-primary-light-9: #0f1f44;
+  --el-color-primary-dark-2: #3b82f6;
+
+  --el-bg-color: #14213d;
+  --el-bg-color-page: #070d19;
+  --el-bg-color-overlay: #14213d;
+  --el-border-color: #283e63;
+  --el-border-color-light: #283e63;
+  --el-border-color-lighter: #1e3152;
+  --el-fill-color-blank: #0e172a;
+  --el-fill-color-light: #1a2a4a;
+  --el-text-color-primary: #f8fafc;
+  --el-text-color-regular: #cbd5e1;
+  --el-text-color-secondary: #cbd5e1;
+  --el-text-color-placeholder: #94a3b8;
+
+  --app-bg: #070d19;
+  --app-surface: #0e172a;
+  --app-panel: #14213d;
+  --app-border: #283e63;
+  --app-text-primary: #f8fafc;
+  --app-text-secondary: #cbd5e1;
+  color-scheme: dark;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--app-text-primary);
+  background-color: var(--app-bg);
+  font-family:
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.el-input--small .el-input__wrapper,
+.el-select--small .el-select__wrapper {
+  min-height: 36px;
+  font-size: 14px;
+}
+
+.el-form-item__label {
+  font-size: 14px;
+}
+
+.el-breadcrumb {
+  font-size: 14px;
+}
+
+html.dark .el-breadcrumb__inner,
+html.dark .el-breadcrumb__separator {
+  color: #cbd5e1;
+}
+
+html.dark .el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+.kpi-number {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 窄屏列表常显横向滚动条 */
+.always-show-x-scroll .el-scrollbar__bar.is-horizontal {
+  opacity: 1;
+  height: 8px;
+}
+
+.always-show-x-scroll .el-scrollbar__bar.is-horizontal .el-scrollbar__thumb {
+  background-color: rgba(37, 99, 235, 0.42);
+  border-radius: 4px;
+}
+
+.always-show-x-scroll .el-scrollbar__bar.is-horizontal .el-scrollbar__thumb:hover {
+  background-color: rgba(37, 99, 235, 0.68);
+}
+
+/* Dark Cockpit Tech Grid & Radial Blue Ambient Glow */
+.cockpit-tech-bg {
+  background-color: #070d19;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(37, 99, 235, 0.24) 0%, rgba(7, 13, 25, 0) 72%),
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px;
+  background-position:
+    top center,
+    0 0,
+    0 0;
+}
+
+.glow-blue {
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.glow-red {
+  text-shadow: 0 0 18px rgba(239, 68, 68, 0.5);
+}
+
+.glow-orange {
+  text-shadow: 0 0 18px rgba(249, 115, 22, 0.45);
+}
+
+.glow-green {
+  text-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+}
+
+.glow-yellow {
+  text-shadow: 0 0 18px rgba(234, 179, 8, 0.45);
+}
+
+@keyframes scanline-move {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(500%);
+  }
+}
+
+.hud-scanline {
+  animation: scanline-move 4.2s linear infinite;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .evidence-print-area,
+  .evidence-print-area * {
+    visibility: visible;
+  }
+  .evidence-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff;
+    color: #0f172a;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.35);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(56, 189, 248, 0.28);
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.status-pulse {
+  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
